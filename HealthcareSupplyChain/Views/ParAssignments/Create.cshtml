@@ -1,0 +1,47 @@
+﻿@model HealthcareSupplyChain.Models.ParAssignment
+@{
+    ViewData["Title"] = "Assign Item to PAR";
+}
+<h1>Assign Item to PAR</h1>
+<hr />
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">PAR Location</label>
+                <select asp-for="ParLocationCode"
+                        asp-items="ViewBag.ParLocationCode"
+                        class="form-control"></select>
+                <span asp-validation-for="ParLocationCode" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Item</label>
+                <select asp-for="ItemNumber"
+                        asp-items="ViewBag.ItemNumber"
+                        class="form-control"></select>
+                <span asp-validation-for="ItemNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ParQty" class="form-label"></label>
+                <input asp-for="ParQty" class="form-control" />
+                <span asp-validation-for="ParQty" class="text-danger"></span>
+            </div>
+
+            <div class="mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

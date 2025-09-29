@@ -1,0 +1,26 @@
+﻿<Supply>
+	<Suppliers>
+		<Supplier Code="MEDLINE" Name="Medline Industries" />
+		<Supplier Code="OWENS"   Name="Owens Minor" />
+	</Suppliers>
+	<CostCenters>
+		<CostCenter Code="SURG-OR" Name="Surgery OR" />
+		<CostCenter Code="ED-MAIN" Name="Emergency Dept" />
+	</CostCenters>
+	<ParLocations>
+		<ParLocation Code="OR-A1-01" Name="OR Aisle 1 Bin 01" CostCenter="SURG-OR" />
+		<ParLocation Code="ED-C2-05" Name="ED Cabinet 2 Bin 05" CostCenter="ED-MAIN" />
+	</ParLocations>
+	<Items>
+		<Item ItemNumber="100-123" Description="4x4 Gauze Sponge" UOM="PK" LastPrice="2.45" Supplier="MEDLINE" />
+		<Item ItemNumber="200-555" Description="10ml Syringe"     UOM="EA" LastPrice="0.18" Supplier="OWENS" />
+	</Items>
+	<ParAssignments>
+		<ParAssignment ParLocation="OR-A1-01" ItemNumber="100-123" ParQty="50" />
+		<ParAssignment ParLocation="ED-C2-05" ItemNumber="200-555" ParQty="120" />
+	</ParAssignments>
+	<InventoryTxns>
+		<Txn Date="2025-09-01" Type="Usage"  ItemNumber="100-123" ParLocation="OR-A1-01" Quantity="-7" />
+		<Txn Date="2025-09-02" Type="Receipt" ItemNumber="200-555" ParLocation="ED-C2-05" Quantity="200" />
+	</InventoryTxns>
+</Supply>

@@ -1,0 +1,27 @@
+﻿@model HealthcareSupplyChain.Models.ParAssignment
+@{
+    ViewData["Title"] = "PAR Assignment Details";
+}
+<h1>PAR Assignment</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">PAR Location</dt>
+    <dd class="col-sm-9">@Model.ParLocation?.Name (@Model.ParLocationCode)</dd>
+
+    <dt class="col-sm-3">Cost Center</dt>
+    <dd class="col-sm-9">@Model.ParLocation?.CostCenter?.Name</dd>
+
+    <dt class="col-sm-3">Item</dt>
+    <dd class="col-sm-9">@Model.ItemNumber - @Model.Item?.Description</dd>
+
+    <dt class="col-sm-3">Par Qty</dt>
+    <dd class="col-sm-9">@Model.ParQty</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit"
+       asp-route-parLocationCode="@Model.ParLocationCode"
+       asp-route-itemNumber="@Model.ItemNumber"
+       class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>

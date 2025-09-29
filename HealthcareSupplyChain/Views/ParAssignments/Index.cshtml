@@ -1,0 +1,45 @@
+﻿@model IEnumerable<HealthcareSupplyChain.Models.ParAssignment>
+@{
+    ViewData["Title"] = "PAR Assignments";
+}
+<h1>PAR Assignments</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Assign Item to PAR</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>PAR Location</th>
+            <th>Cost Center</th>
+            <th>Item</th>
+            <th>Description</th>
+            <th class="text-end">Par Qty</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ParLocation?.Name (@item.ParLocationCode)</td>
+                <td>@item.ParLocation?.CostCenter?.Name</td>
+                <td>@item.ItemNumber</td>
+                <td>@item.Item?.Description</td>
+                <td class="text-end">@item.ParQty</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details"
+                       asp-route-parLocationCode="@item.ParLocationCode"
+                       asp-route-itemNumber="@item.ItemNumber">Details</a> |
+                    <a asp-action="Edit"
+                       asp-route-parLocationCode="@item.ParLocationCode"
+                       asp-route-itemNumber="@item.ItemNumber">Edit</a> |
+                    <a asp-action="Delete"
+                       asp-route-parLocationCode="@item.ParLocationCode"
+                       asp-route-itemNumber="@item.ItemNumber">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

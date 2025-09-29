@@ -1,0 +1,39 @@
+﻿@model IEnumerable<HealthcareSupplyChain.Models.InventoryTxn>
+@{
+    ViewData["Title"] = "Usage / Receipts";
+}
+<h1>Usage / Receipts</h1>
+
+<p><a asp-action="Create" class="btn btn-primary">Post Transaction</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Item</th>
+            <th>Description</th>
+            <th>PAR Location</th>
+            <th class="text-end">Quantity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Date.ToString("yyyy-MM-dd")</td>
+                <td>@t.Type</td>
+                <td>@t.ItemNumber</td>
+                <td>@t.Item?.Description</td>
+                <td>@t.ParLocation?.Name (@t.ParLocationCode)</td>
+                <td class="text-end">@t.Quantity</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@t.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@t.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@t.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

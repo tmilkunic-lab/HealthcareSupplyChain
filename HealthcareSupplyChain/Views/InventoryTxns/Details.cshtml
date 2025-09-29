@@ -1,0 +1,28 @@
+﻿@model HealthcareSupplyChain.Models.InventoryTxn
+@{
+    ViewData["Title"] = "Transaction Details";
+}
+<h1>Transaction</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Date</dt>
+    <dd class="col-sm-9">@Model.Date.ToString("yyyy-MM-dd")</dd>
+
+    <dt class="col-sm-3">Type</dt>
+    <dd class="col-sm-9">@Model.Type</dd>
+
+    <dt class="col-sm-3">Item</dt>
+    <dd class="col-sm-9">@Model.ItemNumber - @Model.Item?.Description</dd>
+
+    <dt class="col-sm-3">PAR Location</dt>
+    <dd class="col-sm-9">@Model.ParLocation?.Name (@Model.ParLocationCode)</dd>
+
+    <dt class="col-sm-3">Quantity</dt>
+    <dd class="col-sm-9">@Model.Quantity</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</p>
